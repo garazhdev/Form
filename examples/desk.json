@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "name": "Studio desk · 1:10",
+  "params": {
+    "width": {
+      "value": 160,
+      "min": 154,
+      "max": 220,
+      "unit": "mm",
+      "label": "Width"
+    },
+    "depth": {
+      "value": 82,
+      "min": 78,
+      "max": 112,
+      "unit": "mm",
+      "label": "Depth"
+    },
+    "height": {
+      "value": 74,
+      "min": 58,
+      "max": 96,
+      "unit": "mm",
+      "label": "Height"
+    },
+    "keyboardX": {
+      "value": 0,
+      "min": -18,
+      "max": 18,
+      "unit": "mm",
+      "label": "Keyboard X"
+    },
+    "lampX": {
+      "value": -60,
+      "min": -64,
+      "max": -53,
+      "unit": "mm",
+      "label": "Lamp X"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "name": "Maple top",
+      "color": "#d49a63",
+      "shape": {
+        "op": "box",
+        "size": ["width", "depth", 5],
+        "at": [0, 0, "height-2.5"],
+        "radius": 4,
+        "label": "Desktop"
+      },
+      "material": "Maple"
+    },
+    {
+      "id": "left",
+      "name": "Left steel frame",
+      "color": "#254653",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "box",
+            "size": [4, "depth-16", "height-5"],
+            "at": ["10-width/2", 0, "(height-5)/2"],
+            "radius": 0.8,
+            "label": "Steel blank"
+          },
+          {
+            "op": "box",
+            "size": ["height-13", "depth-24", 6],
+            "at": ["10-width/2", 0, "(height-5)/2"],
+            "radius": 2,
+            "rotate": [0, 90, 0],
+            "label": "Frame opening"
+          }
+        ],
+        "label": "Left frame"
+      },
+      "material": "Powder-coated steel"
+    },
+    {
+      "id": "right",
+      "name": "Right steel frame",
+      "color": "#254653",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "box",
+            "size": [4, "depth-16", "height-5"],
+            "at": ["width/2-10", 0, "(height-5)/2"],
+            "radius": 0.8,
+            "label": "Steel blank"
+          },
+          {
+            "op": "box",
+            "size": ["height-13", "depth-24", 6],
+            "at": ["width/2-10", 0, "(height-5)/2"],
+            "radius": 2,
+            "rotate": [0, 90, 0],
+            "label": "Frame opening"
+          }
+        ],
+        "label": "Right frame"
+      },
+      "material": "Powder-coated steel"
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor and stand",
+      "color": "#254653",
+      "shape": {
+        "op": "fuse",
+        "children": [
+          {
+            "op": "box",
+            "size": [80, 46, 4],
+            "at": [0, 0, 38],
+            "radius": 2.5,
+            "rotate": [90, 0, 0],
+            "label": "Housing"
+          },
+          {
+            "op": "box",
+            "size": [7, 5, 22],
+            "at": [0, 2, 12],
+            "radius": 1,
+            "label": "Neck"
+          },
+          {
+            "op": "box",
+            "size": [32, 16, 2],
+            "at": [0, 2, 1],
+            "radius": 2,
+            "label": "Foot"
+          }
+        ],
+        "label": "Monitor stand"
+      },
+      "move": [0, 22, "height"],
+      "material": "Graphite"
+    },
+    {
+      "id": "screen",
+      "name": "Display glass",
+      "color": "#6abcb9",
+      "shape": {
+        "op": "box",
+        "size": [76, 40, 0.8],
+        "at": [0, 0, 0],
+        "radius": 1.4,
+        "rotate": [90, 0, 0],
+        "label": "Glass"
+      },
+      "move": [0, 19.6, "height+39"],
+      "material": "Glass"
+    },
+    {
+      "id": "mountains",
+      "name": "Mountain skyline",
+      "color": "#366278",
+      "shape": {
+        "op": "extrude",
+        "points": [
+          [-37, -19],
+          [-37, -11],
+          [-25, 3],
+          [-18, -5],
+          [-8, 7],
+          [7, -9],
+          [13, -5],
+          [20, -11],
+          [31, -4],
+          [37, -9],
+          [37, -19]
+        ],
+        "height": 0.6,
+        "rotate": [90, 0, 0],
+        "label": "Silhouette"
+      },
+      "move": [0, 18.9, "height+39"],
+      "material": "Artwork"
+    },
+    {
+      "id": "sun",
+      "name": "Sun disk",
+      "color": "#f0ab41",
+      "shape": {
+        "op": "cylinder",
+        "diameter": 14,
+        "height": 0.6,
+        "rotate": [90, 0, 0],
+        "label": "Sun"
+      },
+      "move": [18, 18.9, "height+47"],
+      "material": "Artwork"
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "color": "#fff3d3",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "box",
+            "size": [46, 17, 2.5],
+            "radius": 2,
+            "label": "Body"
+          },
+          {
+            "op": "array",
+            "count": 4,
+            "step": [0, 3, 0],
+            "label": "Row pattern",
+            "children": [
+              {
+                "op": "box",
+                "size": [43, 0.6, 1],
+                "at": [0, -4, 1.2],
+                "label": "Row gap"
+              }
+            ]
+          },
+          {
+            "op": "array",
+            "count": 11,
+            "step": [3.6, 0, 0],
+            "label": "Column pattern",
+            "children": [
+              {
+                "op": "box",
+                "size": [0.6, 10, 1],
+                "at": [-18, 0.5, 1.2],
+                "label": "Column gap"
+              }
+            ]
+          }
+        ],
+        "label": "Key grid"
+      },
+      "move": ["keyboardX", -15, "height+1.25"],
+      "material": "ABS"
+    },
+    {
+      "id": "lamp",
+      "name": "Angle lamp",
+      "color": "#f0ab41",
+      "shape": {
+        "op": "fuse",
+        "children": [
+          {
+            "op": "cylinder",
+            "diameter": 19,
+            "height": 2,
+            "at": [0, 0, 1],
+            "label": "Foot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.6,
+            "height": 41,
+            "at": [0, 0, 21.5],
+            "label": "Stem"
+          },
+          {
+            "op": "sphere",
+            "diameter": 5,
+            "at": [0, 0, 42],
+            "label": "Elbow pivot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.4,
+            "height": 18,
+            "at": [6, 0, 48],
+            "rotate": [0, 45, 0],
+            "label": "Arm"
+          },
+          {
+            "op": "sphere",
+            "diameter": 5,
+            "at": [12, 0, 54],
+            "label": "Shade pivot"
+          },
+          {
+            "op": "cone",
+            "diameter": 20,
+            "topDiameter": 7,
+            "height": 12,
+            "at": [12, 0, 47],
+            "label": "Shade"
+          }
+        ],
+        "label": "Lamp"
+      },
+      "move": ["lampX", 7, "height"],
+      "material": "Enamel"
+    },
+    {
+      "id": "mug",
+      "name": "Stoneware mug",
+      "color": "#c5563f",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "fuse",
+            "children": [
+              {
+                "op": "cylinder",
+                "diameter": 11,
+                "height": 13,
+                "at": [0, 0, 6.5],
+                "label": "Body"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": 2.4,
+                "at": [5.5, 0, 7],
+                "rotate": [90, 0, 0],
+                "label": "Handle blank"
+              }
+            ],
+            "label": "Cup and handle"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 9,
+            "height": 14,
+            "at": [0, 0, 8.5],
+            "label": "Interior"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 5.5,
+            "height": 3,
+            "at": [5.5, 0, 7],
+            "rotate": [90, 0, 0],
+            "label": "Finger hole"
+          }
+        ],
+        "label": "Cup"
+      },
+      "rotate": [0, 0, 12],
+      "move": [39, -19, "height"],
+      "material": "Stoneware"
+    },
+    {
+      "id": "pot",
+      "name": "Planter",
+      "color": "#fff3d3",
+      "shape": {
+        "op": "fuse",
+        "children": [
+          {
+            "op": "cone",
+            "diameter": 14,
+            "topDiameter": 18,
+            "height": 14,
+            "at": [0, 0, 7],
+            "label": "Pot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 20,
+            "height": 3,
+            "at": [0, 0, 13.5],
+            "label": "Rim"
+          }
+        ],
+        "label": "Planter"
+      },
+      "move": [59, 18, "height"],
+      "material": "Ceramic"
+    },
+    {
+      "id": "cactus",
+      "name": "Saguaro",
+      "color": "#4c9662",
+      "shape": {
+        "op": "fuse",
+        "children": [
+          {
+            "op": "cylinder",
+            "diameter": 6,
+            "height": 21,
+            "at": [0, 0, 10.5],
+            "label": "Stem"
+          },
+          {
+            "op": "sphere",
+            "diameter": 6,
+            "at": [0, 0, 21],
+            "label": "Crown"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.6,
+            "height": 13,
+            "at": [-3, 0, 8],
+            "rotate": [0, 90, 0],
+            "label": "Left branch"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4,
+            "height": 6,
+            "at": [-8, 0, 11],
+            "label": "Left arm"
+          },
+          {
+            "op": "sphere",
+            "diameter": 4,
+            "at": [-8, 0, 14],
+            "label": "Left tip"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.6,
+            "height": 9,
+            "at": [4, 0, 12],
+            "rotate": [0, 90, 0],
+            "label": "Right branch"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4,
+            "height": 5,
+            "at": [7, 0, 14],
+            "label": "Right arm"
+          },
+          {
+            "op": "sphere",
+            "diameter": 4,
+            "at": [7, 0, 16.5],
+            "label": "Right tip"
+          }
+        ],
+        "label": "Saguaro"
+      },
+      "move": [59, 18, "height+15"],
+      "material": "Plant"
+    }
+  ],
+  "steps": [
+    "This is a miniature scene. One millimeter in the model represents ten millimeters at full scale.",
+    "Set the overall desk size first. The frame and objects follow the top as it moves.",
+    "To rearrange the scene, move the monitor with its three artwork layers and move the planter with the cactus."
+  ]
+}

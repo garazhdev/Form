@@ -1,0 +1,67 @@
+.wood-plan .materials-row > button:last-child {
+  background: none;
+  color: var(--muted);
+  padding: 0;
+}
+.wood-plan .plan-item {
+  padding: 10px 7px;
+}
+.wood-plan .stock {
+  display: grid;
+  gap: 7px;
+  user-select: text;
+  font-size: 13px;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+}
+.wood-plan .stock p,
+.wood-plan .plan-item p:empty {
+  margin: 0;
+}
+.wood-plan .plan-step {
+  padding: 7px 9px 4px;
+  gap: 15px;
+}
+.wood-plan .plan-step[aria-current='step'] {
+  padding-top: 12px;
+}
+.wood-plan .plan-step strong {
+  font-size: 15px;
+}
+.wood-plan .plan-disclaimer {
+  background: var(--panel);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 2px;
+  font-size: 13px;
+}
+.wood-plan .file-actions small {
+  font-size: 14px;
+}
+.wood-plan [role='alert'] {
+  background: #b7781629;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--text);
+}
+.timeline .step-marker {
+  position: absolute;
+  pointer-events: none;
+  height: 8px;
+  width: 2px;
+  background: #202020;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.timeline .track {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 40px;
+  align-items: center;
+  margin: 0 6px;
+}
+.timeline .track input[type='range'] {
+  margin: 0;
+}

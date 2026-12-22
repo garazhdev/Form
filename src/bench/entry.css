@@ -1,0 +1,18 @@
+.entryway .try-dock {
+  max-width: calc(100% - 20px);
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: min(505px, calc(100% - 20px));
+}
+.entryway .try-hint {
+  cursor: pointer;
+}
+.entryway .try-dock button[aria-label='Pause'],
+.entryway .try-dock button[aria-label='Play'] {
+  background: var(--inverse);
+  color: var(--on-inverse);
+}
+.entryway .try-dock button[aria-label='Pause'] svg,
+.entryway .try-dock button[aria-label='Play'] svg {
+  fill: currentColor;
+}

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "name": "Mounting plate",
+  "params": {
+    "width": {
+      "value": 100,
+      "min": 60,
+      "max": 240,
+      "unit": "mm",
+      "label": "Width"
+    },
+    "depth": {
+      "value": 60,
+      "min": 50,
+      "max": 160,
+      "unit": "mm",
+      "label": "Depth"
+    },
+    "thickness": {
+      "value": 5,
+      "min": 1,
+      "max": 24,
+      "unit": "mm",
+      "label": "Thickness"
+    },
+    "corner": {
+      "value": 8,
+      "min": 0.5,
+      "max": 15,
+      "unit": "mm",
+      "label": "Corner radius"
+    },
+    "offset": {
+      "value": 10,
+      "min": 8,
+      "max": 12,
+      "unit": "mm",
+      "label": "Hole inset"
+    },
+    "hole": {
+      "value": 4.5,
+      "min": 2,
+      "max": 8,
+      "unit": "mm",
+      "label": "Hole diameter"
+    },
+    "bore": {
+      "value": 25,
+      "min": 5,
+      "max": 30,
+      "unit": "mm",
+      "label": "Center bore"
+    }
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "name": "Mounting plate",
+      "color": "#5788b3",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "box",
+            "size": ["width", "depth", "thickness"],
+            "radius": "corner",
+            "label": "Rounded blank"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "bore",
+            "height": "thickness+2",
+            "label": "Center bore"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "hole",
+            "height": "thickness+2",
+            "at": ["-(width/2-offset)", "-(depth/2-offset)", 0],
+            "label": "Front left hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "hole",
+            "height": "thickness+2",
+            "at": ["-(width/2-offset)", "(depth/2-offset)", 0],
+            "label": "Back left hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "hole",
+            "height": "thickness+2",
+            "at": ["(width/2-offset)", "-(depth/2-offset)", 0],
+            "label": "Front right hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "hole",
+            "height": "thickness+2",
+            "at": ["(width/2-offset)", "(depth/2-offset)", 0],
+            "label": "Back right hole"
+          }
+        ],
+        "label": "Bored plate"
+      }
+    }
+  ],
+  "steps": [
+    "Choose a sheet or print thickness and set the hole sizes to match the hardware.",
+    "Lay the broad face flat. Check that all five holes go through the plate before slicing.",
+    "Test the center bore and four mounting screws before installing the plate."
+  ]
+}

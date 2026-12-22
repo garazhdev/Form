@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "name": "Lift-off hinge",
+  "params": {
+    "length": {
+      "value": 60,
+      "min": 44,
+      "max": 105,
+      "unit": "mm",
+      "label": "Leaf length"
+    },
+    "span": {
+      "value": 32,
+      "min": 24,
+      "max": 65,
+      "unit": "mm",
+      "label": "Leaf span"
+    },
+    "thickness": {
+      "value": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "mm",
+      "label": "Thickness"
+    },
+    "pin": {
+      "value": 4,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "label": "Pin diameter"
+    },
+    "bore": {
+      "value": 4.4,
+      "min": 3.2,
+      "max": 6,
+      "unit": "mm",
+      "label": "Bore diameter"
+    },
+    "gap": {
+      "value": 0.4,
+      "min": 0.15,
+      "max": 1,
+      "unit": "mm",
+      "label": "Axial gap"
+    },
+    "angle": {
+      "value": 0,
+      "min": 0,
+      "max": 110,
+      "unit": "deg",
+      "label": "Opening angle"
+    }
+  },
+  "parts": [
+    {
+      "id": "left",
+      "name": "Fixed leaf",
+      "color": "#2c5265",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "fuse",
+            "children": [
+              {
+                "op": "box",
+                "size": ["span-5", "thickness", "length"],
+                "at": ["-(span+5)/2", 0, 0],
+                "label": "Leaf blank"
+              },
+              {
+                "op": "box",
+                "size": [7, "thickness", "length/5-gap"],
+                "at": [-3.5, 0, "-2*length/5"],
+                "label": "Lower bridge"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": "length/5-gap",
+                "at": [0, 0, "-2*length/5"],
+                "label": "Lower knuckle"
+              },
+              {
+                "op": "box",
+                "size": [7, "thickness", "length/5-gap"],
+                "at": [-3.5, 0, 0],
+                "label": "Middle bridge"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": "length/5-gap",
+                "at": [0, 0, 0],
+                "label": "Middle knuckle"
+              },
+              {
+                "op": "box",
+                "size": [7, "thickness", "length/5-gap"],
+                "at": [-3.5, 0, "2*length/5"],
+                "label": "Upper bridge"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": "length/5-gap",
+                "at": [0, 0, "2*length/5"],
+                "label": "Upper knuckle"
+              }
+            ],
+            "label": "Fixed knuckles"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "bore",
+            "height": "length+2",
+            "label": "Pin bore"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4.5,
+            "height": "thickness+2",
+            "at": ["-(span+5)/2", 0, "-length/3"],
+            "rotate": [90, 0, 0],
+            "label": "Lower screw hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4.5,
+            "height": "thickness+2",
+            "at": ["-(span+5)/2", 0, "length/3"],
+            "rotate": [90, 0, 0],
+            "label": "Upper screw hole"
+          }
+        ],
+        "label": "Drilled leaf"
+      }
+    },
+    {
+      "id": "right",
+      "name": "Moving leaf",
+      "color": "#42968f",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "fuse",
+            "children": [
+              {
+                "op": "box",
+                "size": ["span-5", "thickness", "length"],
+                "at": ["(span+5)/2", 0, 0],
+                "label": "Leaf blank"
+              },
+              {
+                "op": "box",
+                "size": [7, "thickness", "length/5-gap"],
+                "at": [3.5, 0, "-1*length/5"],
+                "label": "Lower bridge"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": "length/5-gap",
+                "at": [0, 0, "-1*length/5"],
+                "label": "Lower knuckle"
+              },
+              {
+                "op": "box",
+                "size": [7, "thickness", "length/5-gap"],
+                "at": [3.5, 0, "1*length/5"],
+                "label": "Upper bridge"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 9,
+                "height": "length/5-gap",
+                "at": [0, 0, "1*length/5"],
+                "label": "Upper knuckle"
+              }
+            ],
+            "label": "Moving knuckles"
+          },
+          {
+            "op": "cylinder",
+            "diameter": "bore",
+            "height": "length+2",
+            "label": "Pin bore"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4.5,
+            "height": "thickness+2",
+            "at": ["(span+5)/2", 0, "-length/3"],
+            "rotate": [90, 0, 0],
+            "label": "Lower screw hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 4.5,
+            "height": "thickness+2",
+            "at": ["(span+5)/2", 0, "length/3"],
+            "rotate": [90, 0, 0],
+            "label": "Upper screw hole"
+          }
+        ],
+        "label": "Drilled leaf"
+      },
+      "rotate": [0, 0, "angle"]
+    },
+    {
+      "id": "pin",
+      "name": "Headed pin",
+      "color": "#df9a49",
+      "shape": {
+        "op": "fuse",
+        "children": [
+          {
+            "op": "cylinder",
+            "diameter": "pin",
+            "height": "length+2",
+            "at": [0, 0, -1],
+            "label": "Shaft"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 8,
+            "height": 2.5,
+            "at": [0, 0, "length/2+1.25"],
+            "label": "Head"
+          }
+        ],
+        "label": "Headed pin"
+      }
+    }
+  ],
+  "steps": [
+    "Make the leaves separately. Keep each bore clear of support material and check the fit with a gauge pin.",
+    "Interleave the two moving knuckles with the three fixed knuckles. Align all five bores.",
+    "Slide the headed pin in from the top. Verify free movement over the intended range before fastening."
+  ]
+}

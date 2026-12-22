@@ -1,0 +1,435 @@
+.build-view,
+.movie-scene,
+.movie-fade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.build-view {
+  background: #0a0a0a;
+  font-size: var(--ui);
+}
+.movie-scene {
+  bottom: var(--host-bottom, 0);
+  overflow: visible;
+}
+.movie-fade {
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    #0a0a0a calc(var(--host-bottom, 0px) + 4px),
+    transparent calc(var(--host-bottom, 0px) + 190px)
+  );
+}
+.build-tabs,
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--dock);
+  border: 1px solid var(--floating-border);
+  border-radius: var(--surface-radius);
+}
+.build-tabs {
+  position: absolute;
+  top: 11px;
+  right: 13px;
+  height: 40px;
+}
+.build-tabs button,
+.timeline button {
+  min-height: var(--control);
+  gap: 6px;
+  font-size: var(--ui);
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-weight: 400;
+}
+.build-view button .lucide {
+  width: 17px;
+  height: 17px;
+}
+.build-tabs button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.mode-popover.plan {
+  padding: 10px 9px 0;
+  max-height: calc(100% - 86px - var(--inspector-clearance, 0px));
+}
+.plan-item {
+  padding: 9px 7px;
+  border-radius: var(--surface-radius);
+}
+.plan-item.current {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.plan-main {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.plan-main > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.part-thumb,
+.print-row canvas {
+  background: #8883;
+  border-radius: 8px;
+  width: 53px;
+  height: 53px;
+  position: relative;
+  flex: none;
+}
+.part-thumb canvas {
+  width: 100%;
+  height: 100%;
+}
+.part-thumb svg {
+  position: absolute;
+  bottom: -3px;
+  right: -2px;
+  fill: #317ce2;
+  background: #317ce2;
+  border-radius: 50%;
+  color: white;
+  padding: 3px;
+}
+.plan .plan-name {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-size: var(--ui);
+  font-weight: 400;
+  min-height: 23px;
+  gap: 6px;
+}
+.plan-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plan-name small {
+  font-size: 14px;
+}
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.plan .plan-save,
+.plan .plan-save:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--panel);
+  border: 0;
+  font-weight: 500;
+  font-size: var(--ui);
+  padding: 6px 11px;
+  border-radius: 9px;
+}
+.plan .link {
+  font-size: 14px;
+  text-decoration: underline;
+  color: var(--muted);
+  padding: 0;
+}
+.plan .plan-step,
+.print-row {
+  display: flex;
+  text-align: left;
+  align-items: start;
+  width: 100%;
+  white-space: normal;
+  gap: 24px;
+  justify-content: flex-start;
+  padding: 16px 13px 6px;
+}
+.plan-step > span {
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--panel);
+  font-size: 14px;
+}
+.plan-step strong {
+  display: block;
+  font-weight: 600;
+  font-size: var(--ui);
+  padding-top: 3px;
+}
+.plan-step p {
+  margin: 4px 0 0;
+}
+.ask-steps {
+  background: var(--soft);
+  margin-top: 5px;
+  font-weight: 400;
+  padding: 6px 10px;
+}
+.plan .plan-disclaimer {
+  margin: 12px -9px 0;
+  padding: 15px 18px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.plan ol {
+  padding: 0 16px 0 32px;
+  font-size: 14px;
+}
+.plan li + li {
+  margin-top: 8px;
+}
+.movie-controls {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(528px, calc(100% - 30px));
+  bottom: var(--control-bottom);
+  color: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.movie-controls.with-panel {
+  left: calc((100% - var(--parts-width) - 12px) / 2);
+  width: min(528px, calc(100% - var(--parts-width) - 40px));
+}
+.movie-title {
+  display: grid;
+  text-align: center;
+  align-items: center;
+  grid-template-columns: 40px 1fr 40px;
+  width: min(100%, 360px);
+  min-height: 48px;
+}
+.movie-title small,
+.movie-title strong {
+  display: block;
+}
+.movie-title small {
+  color: #c1c1c1;
+  font-size: var(--small);
+}
+.movie-title strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.timeline {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  width: 100%;
+  gap: 8px;
+  padding: 5px;
+}
+.timeline input[type='range'] {
+  flex: 1;
+  appearance: none;
+  min-height: 4px;
+  height: 4px;
+  background: linear-gradient(to right, var(--text) var(--progress), var(--picked) var(--progress));
+  margin: 0 7px;
+  border-radius: 8px;
+  accent-color: white;
+}
+.timeline input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--text);
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 0 0 2px #fff3;
+}
+.timeline i {
+  height: 22px;
+  width: 1px;
+  background: var(--line);
+}
+.timeline button:hover:not(:disabled) {
+  background: var(--soft);
+}
+.print-list {
+  padding: 6px 10px 18px;
+}
+.print-list label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.print-list select {
+  width: 60%;
+  padding: 5px;
+  font-size: 14px;
+}
+.print-list > p {
+  font-size: 13px;
+  margin: 9px 0;
+}
+.print-row {
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+}
+.print-row > div {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.print-row small {
+  display: block;
+  font-size: 13px;
+}
+.print-row[aria-pressed='true'] {
+  background: var(--tint);
+}
+.print-row svg {
+  margin-left: auto;
+}
+@media (max-width: 910px) {
+  .movie-controls.with-panel {
+    left: 50%;
+    width: min(528px, calc(100% - 30px));
+  }
+  .mode-popover.plan {
+    max-height: calc(100% - 220px - var(--host-bottom, 0px));
+  }
+  .plan-main {
+    gap: 8px;
+  }
+  .plan-item {
+    padding: 8px 4px;
+  }
+  .plan .plan-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .file-actions {
+    gap: 5px;
+  }
+  .plan .plan-save {
+    font-size: 13px;
+  }
+  .plan .link {
+    font-size: 12px;
+  }
+  .movie-controls {
+    gap: 0;
+  }
+  .mode-popover.plan {
+    max-height: calc(100% - 182px - var(--host-bottom, 0px));
+  }
+}
+
+.plan .plan-options {
+  padding: 0 9px 9px;
+}
+.plan .plan-options summary {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-weight: 500;
+}
+.plan-options[open] summary svg {
+  transform: rotate(180deg);
+}
+.method-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 5px 0;
+}
+.method-picker select {
+  padding: 6px;
+  width: 60%;
+  font-size: 14px;
+  background: var(--soft);
+  border-color: transparent;
+}
+.plan .plan-step:not([aria-current]) {
+  color: var(--muted);
+  padding-top: 8px;
+  padding-bottom: 3px;
+}
+.plan .plan-step:not([aria-current]) strong {
+  font-weight: 400;
+}
+.plan .plan-step:not([aria-current]) span {
+  background: none;
+  color: inherit;
+}
+.plan .plan-step p {
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--muted);
+  font-weight: 400;
+}
+.plan-step > div {
+  min-width: 0;
+  flex: 1;
+}
+.plan-step > span {
+  flex: none;
+}
+.movie-controls .timeline button {
+  flex: none;
+}
+
+.materials-row {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 8px 15px;
+}
+.materials-row > .lucide {
+  height: 52px;
+  width: 52px;
+  padding: 13px;
+  background: #8883;
+  border-radius: 9px;
+}
+.materials-row b {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.materials-row button {
+  background: var(--text);
+  color: var(--panel);
+  font-size: 14px;
+  padding: 4px 12px;
+}
+.materials-row button:hover:not(:disabled) {
+  background: var(--text);
+  opacity: 0.85;
+}
+.materials-row > span {
+  color: var(--muted);
+  align-self: start;
+  font-size: 14px;
+}
+.materials-row textarea {
+  grid-column: 1/-1;
+}
+.plan-options summary small {
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.plan-options ul {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}

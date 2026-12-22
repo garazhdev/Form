@@ -1,0 +1,488 @@
+.parts-inspector {
+  --pi-muted: var(--muted);
+  --pi-line: var(--line);
+  --pi-tone: var(--soft);
+  --pi-high: var(--picked);
+  font-size: var(--ui);
+  line-height: 1.26;
+  letter-spacing: -0.15px;
+  color: var(--text);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+  container-type: inline-size;
+}
+.parts-inspector :is(button, input, select) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.parts-inspector button {
+  padding: 0;
+  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-width: 0;
+  gap: 4px;
+  border-radius: 7px;
+}
+.parts-inspector button:hover:not(:disabled) {
+  background: var(--pi-tone);
+}
+.parts-inspector .lucide {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+  flex: none;
+}
+.parts-inspector .pi-list {
+  padding: 9px 9px 10px;
+}
+.parts-inspector .part,
+.parts-inspector .feature {
+  margin: 0;
+  padding: 0;
+  display: block;
+  border: 0;
+  border-radius: 8px;
+}
+.parts-inspector .part:hover:not(.active) {
+  background: transparent;
+}
+.parts-inspector .pi-line {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: var(--control);
+  isolation: isolate;
+}
+.parts-inspector .pi-line:hover,
+.parts-inspector .pi-line:focus-within,
+.parts-inspector .feature.pi-open {
+  background: var(--pi-tone);
+}
+.parts-inspector .pi-selected {
+  background: var(--tint);
+}
+.parts-inspector .inspector-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  padding: 6px 8px 6px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.inspector-heading strong {
+  font-weight: var(--semibold);
+}
+.inspector-heading small {
+  font-weight: 400;
+  margin-left: 4px;
+  font-size: var(--small);
+}
+.parts-inspector .inspector-heading button {
+  width: 28px;
+  height: 28px;
+}
+.parts-inspector .pi-open > .pi-line {
+  background: none;
+}
+.parts-inspector .pi-line .name,
+.parts-inspector .pi-line .pi-title {
+  font: inherit;
+  width: auto;
+  flex: 1;
+  overflow: hidden;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  gap: 10px;
+  text-align: left;
+}
+.parts-inspector .pi-line button:last-child {
+  opacity: 1;
+  color: inherit;
+}
+.parts-inspector .pi-line .name:hover:not(:disabled),
+.parts-inspector .pi-line .pi-title:hover:not(:disabled) {
+  background: none;
+}
+.parts-inspector .pi-line .name .lucide {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+  fill: none;
+}
+.parts-inspector .pi-chip {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  margin-left: 3px;
+  box-shadow: inset 0 0 0 1px #80808022;
+}
+.parts-inspector .pi-line .name span:last-child,
+.parts-inspector .pi-title span:last-child,
+.parts-inspector .pi-tail {
+  white-space: nowrap;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.parts-inspector .pi-tail {
+  color: var(--pi-muted);
+  padding-right: 10px;
+  max-width: 29%;
+  font-size: var(--small);
+}
+.parts-inspector .pi-hidden .name,
+.parts-inspector .pi-off .pi-title span:last-child {
+  color: var(--pi-muted);
+  text-decoration: line-through;
+}
+.parts-inspector .feature .pi-actions {
+  display: none;
+}
+.parts-inspector .feature:is(.pi-open, :focus-within, :hover) .pi-actions {
+  display: flex;
+}
+.parts-inspector .pi-actions {
+  display: flex;
+  align-items: center;
+  padding: 0 5px 0 0;
+}
+.parts-inspector .pi-tools {
+  display: flex;
+  align-items: center;
+}
+
+.parts-inspector .pi-actions button,
+.parts-inspector .pi-tools button,
+.parts-inspector .pi-bar button {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  opacity: 1;
+  color: var(--text);
+  flex: none;
+}
+.parts-inspector .pi-actions button:hover:not(:disabled),
+.parts-inspector .pi-tools button:hover:not(:disabled) {
+  background: var(--pi-high);
+}
+.parts-inspector .pi-actions button:disabled {
+  opacity: 0.35;
+}
+.parts-inspector .pi-line:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.parts-inspector .pi-branch {
+  margin: 2px 0 4px 15px;
+  padding-left: 8px;
+  border-left: 1px solid var(--pi-line);
+}
+.parts-inspector .pi-line .pi-title {
+  gap: 8px;
+  padding-left: 8px;
+}
+.parts-inspector .pi-title span:first-child {
+  width: 22px;
+  flex: none;
+  text-align: center;
+  color: var(--pi-muted);
+}
+.parts-inspector .pi-params {
+  padding: 0 5px 10px 14px;
+}
+.parts-inspector .pi-field,
+.parts-inspector .pi-stat,
+.parts-inspector .pi-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+.parts-inspector .pi-field > span:first-child,
+.parts-inspector .pi-stat > span:first-child,
+.parts-inspector .pi-vector > span {
+  color: var(--pi-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.parts-inspector .pi-input,
+.parts-inspector select,
+.parts-inspector .pi-search,
+.parts-inspector input[type='color'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--pi-tone);
+  border: 0;
+  border-radius: 8px;
+  height: var(--control);
+  width: 118px;
+  min-width: 0;
+  flex: none;
+  padding: 0;
+}
+.parts-inspector .pi-input:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.parts-inspector .pi-input:has(input:hover) {
+  background: var(--pi-high);
+}
+.parts-inspector .pi-input input:not([type]) {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: var(--control);
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 6px 0 14px;
+  color: inherit;
+}
+.parts-inspector .pi-input small {
+  flex: none;
+  padding-right: 14px;
+  font-size: var(--small);
+  color: var(--pi-muted);
+}
+.parts-inspector select {
+  padding: 0 8px;
+}
+.parts-inspector .pi-search {
+  width: calc(100% - 32px);
+  padding: 0 12px;
+  margin: 12px 16px 0;
+}
+.parts-inspector .pi-show,
+.parts-inspector .pi-list > button {
+  min-height: 31px;
+  padding: 3px 10px;
+}
+.parts-inspector .stats,
+.parts-inspector .pi-section,
+.parts-inspector .pi-properties,
+.parts-inspector .surface {
+  margin: 0;
+  position: relative;
+  border: 0;
+  border-top: 1px solid var(--pi-line);
+  border-radius: 0;
+  padding: 10px 13px 9px 19px;
+  background: none;
+}
+.parts-inspector .stats {
+  font-size: var(--ui);
+}
+.parts-inspector .stats button.pi-stat {
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.parts-inspector .pi-stat > span:nth-child(2) {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.parts-inspector .pi-stat > button {
+  height: 33px;
+  padding: 0 5px;
+  margin-right: -5px;
+}
+.parts-inspector .pi-stat > button.pi-units {
+  font-size: var(--ui);
+  gap: 5px;
+  padding: 0 9px;
+  margin-right: -7px;
+}
+.parts-inspector .pi-units .lucide {
+  width: 14px;
+  color: var(--pi-muted);
+}
+.parts-inspector .pi-unitmenu {
+  position: fixed;
+  margin: 0;
+  inset: auto;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 15px;
+  width: min(296px, 94vw);
+  padding: 6px;
+  border: 1px solid var(--pi-line);
+  box-shadow: 0 4px 20px #0002;
+}
+.parts-inspector .pi-unitmenu button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 24px;
+  gap: 0;
+  justify-items: start;
+  height: var(--control);
+  width: 100%;
+  padding: 0 11px;
+  font-size: var(--ui);
+}
+.parts-inspector .pi-unitmenu span + span {
+  color: var(--pi-muted);
+}
+.parts-inspector .pi-unitmenu svg {
+  width: 21px;
+  height: 21px;
+  color: var(--accent);
+}
+.parts-inspector .pi-field:has([role='alert']) {
+  flex-wrap: wrap;
+}
+.parts-inspector .pi-field > [role='alert'] {
+  width: 100%;
+  white-space: normal;
+  font-size: 13px;
+  color: var(--text);
+}
+.parts-inspector .pi-section {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.parts-inspector .pi-section[open] {
+  padding-bottom: 10px;
+}
+.parts-inspector .pi-section > summary {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  min-height: 34px;
+  gap: 6px;
+  cursor: pointer;
+  font-size: var(--ui);
+  font-weight: 600;
+  list-style: none;
+  color: var(--text);
+}
+.parts-inspector .pi-section > summary > span {
+  color: var(--pi-muted);
+  font-weight: 400;
+}
+.parts-inspector .pi-section > summary .lucide {
+  margin-left: auto;
+  margin-right: 10px;
+  color: var(--pi-muted);
+}
+.parts-inspector .pi-section:not([open]) > summary .lucide {
+  transform: rotate(-90deg);
+}
+.parts-inspector .pi-measurements,
+.parts-inspector .surface,
+.parts-inspector .pi-properties {
+  font-size: 14px;
+}
+.parts-inspector .pi-measurements .pi-stat,
+.parts-inspector .surface .pi-stat {
+  min-height: 29px;
+}
+.parts-inspector p {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--pi-muted);
+  margin: 5px 0 8px;
+}
+.parts-inspector .pi-properties,
+.parts-inspector .surface {
+  background: var(--pi-tone);
+  padding: 8px 14px 10px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 9px;
+}
+.parts-inspector .pi-tools {
+  justify-content: space-between;
+}
+.parts-inspector .pi-properties .pi-field > .pi-input,
+.parts-inspector .pi-properties select {
+  width: 60%;
+}
+.parts-inspector .pi-properties input[type='color'] {
+  width: 40px;
+  padding: 3px;
+  border-radius: 6px;
+}
+.parts-inspector .pi-vector {
+  margin: 8px 0;
+}
+.parts-inspector .pi-vector > div {
+  display: flex;
+  gap: 5px;
+}
+.parts-inspector .pi-vector .pi-field {
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+.parts-inspector .pi-vector .pi-field > .pi-input {
+  width: auto;
+  flex: 1;
+}
+.parts-inspector .pi-vector .pi-input input:not([type]) {
+  padding: 0 6px;
+}
+.parts-inspector summary {
+  cursor: pointer;
+  min-height: 30px;
+  line-height: 30px;
+}
+.parts-inspector .pi-node .pi-node {
+  padding-left: 9px;
+  border-left: 1px solid var(--pi-line);
+}
+@container (max-width:320px) {
+  .parts-inspector .pi-line,
+  .parts-inspector .pi-stat,
+  .parts-inspector .pi-field,
+  .parts-inspector .pi-stat > button.pi-units,
+  .parts-inspector .pi-input small,
+  .parts-inspector .pi-tail {
+    font-size: 14px;
+  }
+  .parts-inspector .pi-branch {
+    margin-left: 8px;
+    padding-left: 5px;
+  }
+  .parts-inspector .pi-params {
+    padding-left: 7px;
+  }
+  .parts-inspector .pi-field > .pi-input {
+    width: 96px;
+  }
+  .parts-inspector .pi-input input:not([type]) {
+    padding-left: 9px;
+  }
+  .parts-inspector .pi-input small {
+    padding-right: 9px;
+  }
+  .parts-inspector .stats,
+  .parts-inspector .pi-section {
+    padding-left: 12px;
+  }
+}
+@media (hover: none) {
+  .parts-inspector .feature .pi-actions {
+    display: flex;
+  }
+  .parts-inspector .pi-line > .pi-tail {
+    display: none;
+  }
+}

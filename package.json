@@ -1,0 +1,41 @@
+{
+  "name": "codex-3d-builds",
+  "version": "0.4.0",
+  "type": "module",
+  "private": true,
+  "description": "Local 3D modeling plugin for Codex",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.23.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node plugin/dist/server.mjs --dev",
+    "test": "node --test tests/*.mjs",
+    "verify": "node scripts/verify.mjs",
+    "desktop": "node scripts/desktop-check.mjs",
+    "bridge": "node scripts/bridge-check.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "thumbnails": "node scripts/thumbnails.mjs",
+    "test:processes": "node scripts/process-check.mjs",
+    "test:bench": "node scripts/bench-check.mjs",
+    "check": "npm run build && npm test && npm run bridge && npm run verify && npm run test:processes && npm run test:bench"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@openai/mcp-extensions": "0.3.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide-react": "1.94.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "replicad": "1.2.2",
+    "replicad-opencascadejs": "1.2.1",
+    "saxes": "6.0.0",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  }
+}

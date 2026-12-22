@@ -1,0 +1,12 @@
+{
+  "name": "local-builds",
+  "interface": { "displayName": "Form" },
+  "plugins": [
+    {
+      "name": "3d-builds",
+      "source": { "source": "local", "path": "./plugin" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

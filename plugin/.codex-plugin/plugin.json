@@ -1,0 +1,15 @@
+{
+  "name": "3d-builds",
+  "version": "0.4.0",
+  "description": "Local 3D modeling plugin for Codex",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Form",
+    "shortDescription": "Local 3D modeling plugin for Codex",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "logo": "./icon.svg",
+    "composerIcon": "./icon.svg"
+  }
+}

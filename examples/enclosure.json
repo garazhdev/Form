@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "name": "Vented enclosure",
+  "params": {
+    "width": {
+      "value": 100,
+      "min": 90,
+      "max": 180,
+      "unit": "mm",
+      "label": "Width"
+    },
+    "depth": {
+      "value": 70,
+      "min": 60,
+      "max": 140,
+      "unit": "mm",
+      "label": "Depth"
+    },
+    "height": {
+      "value": 30,
+      "min": 22,
+      "max": 90,
+      "unit": "mm",
+      "label": "Height"
+    },
+    "wall": {
+      "value": 2.4,
+      "min": 2,
+      "max": 3,
+      "unit": "mm",
+      "label": "Wall thickness"
+    },
+    "corner": {
+      "value": 7,
+      "min": 6,
+      "max": 10,
+      "unit": "mm",
+      "label": "Corner radius"
+    },
+    "gap": {
+      "value": 0.3,
+      "min": 0.15,
+      "max": 0.6,
+      "unit": "mm",
+      "label": "Lid clearance"
+    },
+    "portX": {
+      "value": 0,
+      "min": -24,
+      "max": 24,
+      "unit": "mm",
+      "label": "USB offset X"
+    },
+    "portZ": {
+      "value": 10,
+      "min": 7,
+      "max": 12,
+      "unit": "mm",
+      "label": "USB height"
+    },
+    "vents": {
+      "value": 11,
+      "min": 3,
+      "max": 13,
+      "unit": "count",
+      "label": "Vent count"
+    }
+  },
+  "parts": [
+    {
+      "id": "base",
+      "name": "Base and screw bosses",
+      "color": "#24566c",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "fuse",
+            "children": [
+              {
+                "op": "cut",
+                "children": [
+                  {
+                    "op": "box",
+                    "size": ["width", "depth", "height"],
+                    "at": [0, 0, "height/2"],
+                    "radius": "corner",
+                    "label": "Outer case"
+                  },
+                  {
+                    "op": "box",
+                    "size": ["width-2*wall", "depth-2*wall", "height-wall+1"],
+                    "at": [0, 0, "(height+wall+1)/2"],
+                    "radius": "corner-wall",
+                    "label": "Internal cavity"
+                  }
+                ],
+                "label": "Shell"
+              },
+              {
+                "op": "cut",
+                "label": "Lid seat",
+                "children": [
+                  {
+                    "op": "box",
+                    "size": ["width-2*wall+1", "depth-2*wall+1", 1.6],
+                    "at": [0, 0, "height-wall-0.8"],
+                    "radius": "corner-wall+0.5",
+                    "label": "Support rim"
+                  },
+                  {
+                    "op": "box",
+                    "size": ["width-2*(wall+1.6)", "depth-2*(wall+1.6)", 3],
+                    "at": [0, 0, "height-wall-0.8"],
+                    "radius": "corner-wall-1.6",
+                    "label": "Rim opening"
+                  }
+                ]
+              },
+              {
+                "op": "cylinder",
+                "diameter": 8,
+                "height": "height-2*wall+0.5",
+                "at": ["-(width/2-11)", "-(depth/2-11)", "(height-0.5)/2"],
+                "label": "Front left boss"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 8,
+                "height": "height-2*wall+0.5",
+                "at": ["-(width/2-11)", "(depth/2-11)", "(height-0.5)/2"],
+                "label": "Back left boss"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 8,
+                "height": "height-2*wall+0.5",
+                "at": ["(width/2-11)", "-(depth/2-11)", "(height-0.5)/2"],
+                "label": "Front right boss"
+              },
+              {
+                "op": "cylinder",
+                "diameter": 8,
+                "height": "height-2*wall+0.5",
+                "at": ["(width/2-11)", "(depth/2-11)", "(height-0.5)/2"],
+                "label": "Back right boss"
+              }
+            ],
+            "label": "Reinforced shell"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.6,
+            "height": "height-2*wall+1",
+            "at": ["-(width/2-11)", "-(depth/2-11)", "(height+1)/2"],
+            "label": "Front left pilot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.6,
+            "height": "height-2*wall+1",
+            "at": ["-(width/2-11)", "(depth/2-11)", "(height+1)/2"],
+            "label": "Back left pilot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.6,
+            "height": "height-2*wall+1",
+            "at": ["(width/2-11)", "-(depth/2-11)", "(height+1)/2"],
+            "label": "Front right pilot"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 2.6,
+            "height": "height-2*wall+1",
+            "at": ["(width/2-11)", "(depth/2-11)", "(height+1)/2"],
+            "label": "Back right pilot"
+          },
+          {
+            "op": "box",
+            "size": [11, 5, "wall+2"],
+            "at": ["portX", "-depth/2+wall/2", "portZ"],
+            "radius": 1.8,
+            "rotate": [90, 0, 0],
+            "label": "USB-C opening"
+          }
+        ],
+        "label": "Base cutouts"
+      }
+    },
+    {
+      "id": "lid",
+      "name": "Vented lid",
+      "color": "#93c2b7",
+      "shape": {
+        "op": "cut",
+        "children": [
+          {
+            "op": "box",
+            "size": ["width-2*(wall+gap)", "depth-2*(wall+gap)", "wall"],
+            "at": [0, 0, "height-wall/2"],
+            "radius": "corner-wall-gap",
+            "label": "Recessed cover"
+          },
+          {
+            "op": "array",
+            "count": "vents",
+            "step": [5, 0, 0],
+            "label": "Vent pattern",
+            "children": [
+              {
+                "op": "box",
+                "size": [2.4, "depth-36", "wall+2"],
+                "at": ["(1-vents)*2.5", 0, "height-wall/2"],
+                "radius": 1.1,
+                "label": "Vent slot"
+              }
+            ]
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.4,
+            "height": "wall+2",
+            "at": ["-(width/2-11)", "-(depth/2-11)", "height-wall/2"],
+            "label": "Front left screw hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.4,
+            "height": "wall+2",
+            "at": ["-(width/2-11)", "(depth/2-11)", "height-wall/2"],
+            "label": "Back left screw hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.4,
+            "height": "wall+2",
+            "at": ["(width/2-11)", "-(depth/2-11)", "height-wall/2"],
+            "label": "Front right screw hole"
+          },
+          {
+            "op": "cylinder",
+            "diameter": 3.4,
+            "height": "wall+2",
+            "at": ["(width/2-11)", "(depth/2-11)", "height-wall/2"],
+            "label": "Back right screw hole"
+          }
+        ],
+        "label": "Lid cutouts"
+      }
+    }
+  ],
+  "steps": [
+    "Print the base upright and the lid flat. Inspect the ledge and the bridge above the USB opening in your slicer.",
+    "Check the port against your connector before fitting electronics. The board supports and wiring depend on your device.",
+    "Set the lid on the recessed ledge and align the four holes. If the fit binds, increase the per-side gap and reprint the lid.",
+    "Test the 2.6 mm pilot holes on scrap with your chosen screws. Use four short plastic thread-forming screws sized to the pilot and lid."
+  ]
+}

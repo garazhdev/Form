@@ -1,0 +1,25 @@
+node_modules/
+research/
+.venv/
+.tmp/
+.cache/
+__pycache__/
+*.sqlite*
+plugin/dist/
+*.log
+.env*
+test-results/
+outputs/
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.err
+*.jsonl
+
+# Local research and test notes
+/DECISIONS.md
+/PROGRESS.md
+/docs/feature-matrix.md
+/docs/live-tests.md
+/docs/parity-report.md
+/docs/recorded-workflows.md

@@ -1,0 +1,106 @@
+.try-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #b9956d;
+}
+.try-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.try-scene .try-hint[hidden] {
+  display: none;
+}
+.try-scene .try-hint {
+  touch-action: none;
+  position: absolute;
+  transform: translate(-50%, -74%);
+  font-size: var(--ui);
+  line-height: 1.3;
+  font-weight: 600;
+  background: var(--panel);
+  color: var(--text);
+  cursor: grab;
+  box-shadow: 0 2px 9px #0004;
+  border-radius: 10px;
+  padding: 10px 13px;
+  user-select: none;
+}
+.try-hint:before,
+.try-hint:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 1px 3px #0004;
+}
+.try-hint:before {
+  width: 2px;
+  height: 30px;
+}
+.try-hint:after {
+  width: 10px;
+  height: 10px;
+  top: calc(100% + 27px);
+  border-radius: 50%;
+}
+.try-tools,
+.try-dock {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 1px;
+  border-radius: var(--surface-radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--dock);
+  color: var(--text);
+}
+.try-tools {
+  top: 10px;
+  right: 10px;
+}
+.try-dock {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--control-bottom);
+  padding: 4px;
+}
+.try-scene :is(.try-tools, .try-dock) button {
+  font-size: var(--ui);
+  color: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+  gap: 7px;
+  min-height: var(--control);
+  padding: 5px 9px;
+  border-radius: 10px;
+}
+.try-scene :is(.try-tools, .try-dock) button:is(:hover:not(:disabled), [aria-pressed='true']) {
+  background: var(--picked);
+}
+.try-scene :is(.try-dock, .try-tools) svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+.try-scene [role='alert'] {
+  position: absolute;
+  inset: 10%;
+  color: #101012;
+}
+@media (max-width: 600px) {
+  .try-scene :is(.try-tools, .try-dock) button,
+  .try-scene .try-hint {
+    font-size: 13px;
+    padding: 4px 7px;
+  }
+}
